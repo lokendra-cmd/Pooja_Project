@@ -1,0 +1,34 @@
+Package: FinancialAnalyticsDashboard
+Title: Investor Portfolio Shiny Dashboard
+Version: 1.0.0
+Description: R Shiny investor dashboard for the SBUP Financial Analytics assignment.
+Depends: R (>= 4.3.0)
+Imports:
+    shiny,
+    bslib,
+    bsicons,
+    ggplot2,
+    dplyr,
+    tidyr,
+    readr,
+    readxl,
+    DT,
+    plotly,
+    xts,
+    zoo,
+    lubridate,
+    scales,
+    shinyWidgets,
+    shinycssloaders,
+    htmltools,
+    stringr,
+    tibble,
+    purrr,
+    corrplot,
+    PerformanceAnalytics
+Suggests:
+    testthat,
+    renv
+License: file LICENSE
+Encoding: UTF-8
+LazyData: true

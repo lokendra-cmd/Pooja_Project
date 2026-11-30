@@ -1,0 +1,27 @@
+Package: InvestorDashboardApp
+Title: Investor Portfolio Shiny App
+Version: 1.0.0
+Imports:
+    shiny,
+    bslib,
+    bsicons,
+    ggplot2,
+    dplyr,
+    tidyr,
+    readr,
+    readxl,
+    DT,
+    plotly,
+    xts,
+    zoo,
+    lubridate,
+    scales,
+    shinyWidgets,
+    shinycssloaders,
+    htmltools,
+    stringr,
+    tibble,
+    purrr,
+    corrplot,
+    PerformanceAnalytics
+Encoding: UTF-8
