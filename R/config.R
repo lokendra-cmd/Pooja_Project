@@ -29,9 +29,14 @@ PORTFOLIO_CONFIG <- list(
   rf_source = "RBI 91-day T-Bill auction WAY (stepwise)",
   trading_days = 252,
   objective = paste(
-    "Construct and evaluate an equal-weight five-stock NIFTY 50 portfolio",
-    "formed on 3 August 2026 against the NIFTY 50 Price Index,",
-    "including optimization, risk, risk-adjusted and contribution analysis."
+    "Evaluate a five-sleeve ₹20 lakh portfolio versus the NIFTY 50 Price Index.",
+    "Each 20% sleeve is invested only from its Part A technical entry date/price;",
+    "sleeves with no qualifying entry remain in cash (daily risk-free).",
+    "Part B optimization remains a pre-formation construction study."
+  ),
+  return_methodology = paste(
+    "Entry-based: TECHM / ADANIPORTS / KOTAKBANK from entry date to 30 Oct 2026;",
+    "DRREDDY / BHARTIARTL = cash. Formation-date equal-weight invested returns are archived."
   ),
   optimization = list(
     objective = "Minimum variance",

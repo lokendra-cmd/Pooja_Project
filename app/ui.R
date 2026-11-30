@@ -125,10 +125,10 @@ ui <- page_navbar(
     div(
       class = "section-note",
       strong("Data note: "),
-      "Preliminary Stage 1 fundamental scores and Part A technical entries are loaded from the assignment write-up. ",
-      "Valuation attractiveness scores are provisional (placeholder 3). ",
-      "Margin of safety is shown as not available until intrinsic values are calculated. ",
-      "DRREDDY and BHARTIARTL had no qualifying technical entry."
+      "Preliminary Stage 1 scores and Part A entries are loaded from the assignment write-up. ",
+      "Portfolio performance uses entry-based sleeves (invest only after technical entry; no-entry names stay cash). ",
+      "ADANIPORTS documented entry ₹1875 was above that day’s high, so close ₹1775 was used (documented). ",
+      "Margin of safety remains not available until intrinsic values are finished."
     ),
     layout_columns(
       col_widths = c(8, 4),
@@ -147,6 +147,9 @@ ui <- page_navbar(
     "Performance",
     div(
       class = "section-note",
+      strong("Entry-based returns: "),
+      "Stock sleeves are invested only from Part A entry date/price through 30 Oct 2026. ",
+      "Before entry (and for DRREDDY/BHARTIARTL with no entry), capital earns the daily risk-free rate. ",
       uiOutput("perf_method_note")
     ),
     layout_columns(

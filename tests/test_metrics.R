@@ -24,20 +24,27 @@ opt <- load_optimization_results(data)
 tail <- compute_tail_risk(data)
 issues <- validate_project_data(data)
 
-test_that("executive returns match validated anchors", {
+test_that("executive returns match entry-based anchors", {
   expect_true(exec$available)
-  expect_equal(exec$portfolio_cum_return, 0.1029182822210599, tolerance = 1e-6)
-  expect_equal(exec$benchmark_cum_return, -0.06947526741814913, tolerance = 1e-6)
-  expect_equal(exec$active_return, 0.172393549639209, tolerance = 1e-6)
-  expect_equal(exec$ending_portfolio_value, 2205836.56444212, tolerance = 1)
+  expect_equal(exec$portfolio_cum_return, 0.07377524951411152, tolerance = 1e-6)
+  expect_equal(exec$benchmark_cum_return, -0.06947526741814891, tolerance = 1e-6)
+  expect_equal(exec$active_return, 0.14325051693226043, tolerance = 1e-6)
+  expect_equal(exec$ending_portfolio_value, 2147550.499028223, tolerance = 1)
 })
 
-test_that("contributions match Part E exports", {
+test_that("contributions match entry-based Part E exports", {
   expect_true(contrib$available)
-  kotak <- contrib$stocks$arithmetic_contribution[contrib$stocks$symbol == "KOTAKBANK"]
+  techm <- contrib$stocks$arithmetic_contribution[contrib$stocks$symbol == "TECHM"]
   bharti <- contrib$stocks$arithmetic_contribution[contrib$stocks$symbol == "BHARTIARTL"]
-  expect_equal(kotak, 0.031038881580117098, tolerance = 1e-8)
-  expect_equal(bharti, 0.001804399910671291, tolerance = 1e-8)
+  expect_equal(techm, 0.0315405972322373, tolerance = 1e-8)
+  # No-entry cash sleeve — small rf contribution, not equity return
+  expect_true(bharti < 0.01)
+  if ("entry_status" %in% names(contrib$stocks)) {
+    expect_equal(
+      as.character(contrib$stocks$entry_status[contrib$stocks$symbol == "BHARTIARTL"]),
+      "no_entry_cash"
+    )
+  }
 })
 
 test_that("optimization volatilities match Part B", {

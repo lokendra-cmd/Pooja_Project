@@ -56,13 +56,15 @@ Until (1) and (2) exist, those dashboard tiles should show “Not available — 
 
 ## Quick consistency anchors (for app unit tests)
 
-| Metric | Expected approx. value |
+| Metric | Expected approx. value (entry-based) |
 |---|---|
-| Portfolio cumulative return | 0.102918 |
+| Portfolio cumulative return | 0.073775 |
 | Benchmark cumulative return | −0.069475 |
-| Active return | 0.172394 |
-| Ending portfolio value | 2,205,836.56 |
-| KOTAKBANK contribution | 0.031039 |
-| BHARTIARTL contribution | 0.001804 |
-| EW lookback ann. vol | 0.1423 |
-| Min-var ann. vol | 0.1360 |
+| Active return | 0.143251 |
+| Ending portfolio value | 2,147,550.50 |
+| TECHM contribution | 0.031541 |
+| BHARTIARTL contribution (cash sleeve) | ~0.002604 |
+| EW lookback ann. vol (Part B construction) | 0.1423 |
+| Min-var ann. vol (Part B construction) | 0.1360 |
+
+Formation-basis anchors are archived under `data/archive_formation_equalweight/`. See `docs/ENTRY_BASED_METHODOLOGY.md`.

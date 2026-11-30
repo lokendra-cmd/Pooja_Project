@@ -1,20 +1,19 @@
 category,metric,portfolio,benchmark,notes
-Category,Metric,Portfolio,Benchmark,Convention / Notes
-Return,Cumulative return,0.1029182822210599,-0.06947526741814913,Ending/Start - 1
-Return,Annualized return,0.4988314483522027,-0.2573051251765596,(1+cum)^(252/61)-1; short-window caution
-Return,Average daily return,0.001657233437596546,-0.001156279558585842,Arithmetic mean of daily simple returns
-Return,Average monthly return,0.03468623630620837,-0.02317018533503534,Mean of compounded monthly returns
-Volatility,Daily standard deviation,0.01010397222150375,0.006906394836806638,Sample std (ddof=1)
-Volatility,Annualized volatility,0.1603955865120225,0.1096356191652653,sigma_daily * sqrt(252)
-Beta,Portfolio beta vs benchmark,1.002409703237269,1,"Cov(Rp,Rb)/Var(Rb) using daily returns"
-Drawdown,Maximum drawdown,-0.02849898198677248,-0.1026265089154103,Min of (value/peak - 1)
-Drawdown,Peak date,2026-08-28,2026-08-03,
-Drawdown,Trough date,2026-08-31,2026-10-08,
-Drawdown,Recovery date,2026-10-13,Not recovered by period end,
-Drawdown,Drawdown duration (days),46,N/A (not recovered),Peak to recovery calendar days
-Drawdown,Current drawdown (period end),0,-0.06947526741814913,
-Downside,Daily downside deviation,0.005914098017984249,0.005452311923576943,Target = risk-free daily return
-Downside,Annualized downside deviation,0.09388339550907794,0.08655276852082078,daily_downside * sqrt(252)
-Sample,Number of return days,61,61,
-Sample,First observation,2026-08-03,2026-08-03,Formation date included in prices/growth
+Return,Cumulative return,0.07377524951411152,-0.06947526741814891,Ending/Start - 1 (entry-based portfolio)
+Return,Annualized return,0.3355125370267229,-0.25373318516103993,(1+cum)^(252/62)-1; short-window caution
+Return,Average daily return,0.0011615650020852125,-0.0011376298882860704,Arithmetic mean
+Volatility,Daily standard deviation,0.005123001063062932,0.006851125068188036,Sample std
+Volatility,Annualized volatility,0.08132512067510426,0.10875823878855588,sigma_daily * sqrt(252)
+Beta,Portfolio beta vs benchmark,0.5208329195656857,1.0,Cov/Var daily
+Drawdown,Maximum drawdown,-0.011840230338356572,-0.10262650891540992,Min of value/peak - 1
+Downside,Annualized downside deviation,0.03531107840696452,0.08379631242589938,MAR=0 daily
+Sample,Number of calendar return days,62,62,Includes cash period before entries
+Sample,First observation,2026-08-03,2026-08-03,
 Sample,Last observation,2026-10-30,2026-10-30,
+Risk-adjusted,Sharpe (ann.),2.95273256141973,-3.1194490116227724,(mean excess / vol)*sqrt(252)
+Risk-adjusted,Sortino (ann.),8.289590511847425,-3.4211855336904207,MAR=0
+Risk-adjusted,Treynor,0.540530915991269,-0.30771942709651584,(ann excess)/beta
+Risk-adjusted,Information Ratio (ann.),7.405721465479697,,active/TE
+Risk-adjusted,M2 return,0.3751202349291071,-0.25373318516103993,Rf + Sharpe_p*sig_b
+Risk-adjusted,Jensen alpha (ann.),0.44179670271300553,,CAPM plug-in
+Risk-adjusted,Tracking error (ann.),0.0782364169479379,,sd(active)*sqrt(252)

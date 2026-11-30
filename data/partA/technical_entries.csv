@@ -1,6 +1,6 @@
-symbol,entry_date,entry_price_inr,technical_status,entry_taken
-TECHM,2026-09-11,778,Entry taken,Yes
-ADANIPORTS,2026-09-09,1875,Entry taken,Yes
-KOTAKBANK,2026-09-29,409.25,Entry taken,Yes
-DRREDDY,,,"No qualifying entry",No
-BHARTIARTL,,,"No qualifying entry",No
+symbol,entry_date,entry_price_inr,technical_status,entry_taken,price_note
+TECHM,2026-09-11,778.0,Entry taken,Yes,as documented
+ADANIPORTS,2026-09-09,1775.0,Entry taken,Yes,documented ₹1875 above day high ₹1785.9; corrected to close ₹1775
+KOTAKBANK,2026-09-29,409.25,Entry taken,Yes,as documented (day high)
+DRREDDY,,,No qualifying entry,No,no entry — sleeve remains cash
+BHARTIARTL,,,No qualifying entry,No,no entry — sleeve remains cash

@@ -30,11 +30,13 @@ load_contribution_results <- function(data) {
     largest_positive = best,
     lowest = worst,
     weighting_convention = as.character(kv("weighting_convention")),
+    methodology = as.character(kv("methodology")),
     brinson_performed = FALSE,
     brinson_message = paste(
       "Formal Brinson–Fachler attribution was not performed because reliable",
       "benchmark constituent/sector weights and sector-return data were unavailable.",
-      "Stock-level contribution analysis is presented instead."
+      "Stock-level contribution analysis is presented instead (entry-based sleeves;",
+      "no-entry names contribute only cash/rf return)."
     ),
     brinson_raw = brinson
   )
@@ -45,13 +47,17 @@ generate_investor_commentary <- function(data, exec, risk, opt, contrib, tail) {
 
   if (isTRUE(exec$available)) {
     lines <- c(lines, sprintf(
-      "Over %s to %s, the equal-weight portfolio returned %.2f%% versus %.2f%% for the %s (active return %.2f%%).",
+      "Over %s to %s, the entry-based portfolio returned %.2f%% versus %.2f%% for the %s (active return %.2f%%).",
       format(exec$evaluation_start, "%d %b %Y"),
       format(exec$evaluation_end, "%d %b %Y"),
       100 * exec$portfolio_cum_return,
       100 * exec$benchmark_cum_return,
       exec$benchmark_name,
       100 * exec$active_return
+    ))
+    lines <- c(lines, paste(
+      "Returns for invested names are measured from Part A technical entry date/price to 30 Oct 2026.",
+      "DRREDDY and BHARTIARTL had no qualifying entry, so those 20% sleeves stayed in cash."
     ))
     lines <- c(lines, sprintf(
       "₹%s initial capital grew to approximately ₹%s.",
@@ -62,7 +68,7 @@ generate_investor_commentary <- function(data, exec, risk, opt, contrib, tail) {
 
   if (isTRUE(contrib$available)) {
     lines <- c(lines, sprintf(
-      "Largest positive contributor: %s. Lowest contributor: %s (stock-level arithmetic contribution).",
+      "Largest positive contributor: %s. Lowest contributor: %s (sleeve contribution; cash sleeves earn only rf).",
       contrib$largest_positive, contrib$lowest
     ))
   }

@@ -179,11 +179,16 @@ I cannot create your Posit/GitHub account or use your login without permission. 
 
 ---
 
-## Key verified results (from data, not hard-coded)
+## Key verified results (entry-based; from data, not hard-coded)
 
-- Portfolio cumulative return ≈ **+10.29%**  
+Performance uses **Part A entry dates/prices → 30 Oct 2026**.  
+No-entry stocks (DRREDDY, BHARTIARTL) stay in **cash**.
+
+- Portfolio cumulative return ≈ **+7.38%**  
 - Benchmark cumulative return ≈ **−6.95%**  
-- Active return ≈ **+17.24%**  
-- Ending value ≈ **₹22,05,837**  
-- EW lookback ann. vol ≈ **14.23%**; min-var ≈ **13.60%**  
-- Best contributor: **KOTAKBANK**; lowest: **BHARTIARTL**
+- Active return ≈ **+14.33%**  
+- Ending value ≈ **₹21,47,550**  
+- Best contributor: **TECHM**; cash sleeves: DRREDDY & BHARTIARTL  
+- Part B construction study (lookback): EW ann. vol ≈ **14.23%**; min-var ≈ **13.60%**  
+
+See `docs/ENTRY_BASED_METHODOLOGY.md`.

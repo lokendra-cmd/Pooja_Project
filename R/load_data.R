@@ -12,6 +12,7 @@ safe_read_csv <- function(path, ...) {
 
 normalize_colnames <- function(df) {
   names(df) <- gsub("\u20b9", "INR", names(df))
+  names(df) <- gsub("\\(INR\\)", "INR", names(df))
   names(df) <- gsub("[^A-Za-z0-9_]+", "_", names(df))
   names(df) <- gsub("^_|_$", "", names(df))
   names(df) <- gsub("_+", "_", names(df))

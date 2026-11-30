@@ -384,10 +384,17 @@ server <- function(input, output, session) {
     if (!is.null(input$stock_filter) && input$stock_filter != "All") {
       df <- df[df$symbol == input$stock_filter, , drop = FALSE]
     }
-    df$weight <- scales::percent(df$weight, accuracy = 0.1)
-    df$arithmetic_contribution <- scales::percent(df$arithmetic_contribution, accuracy = 0.01)
-    datatable(df, rownames = FALSE, options = list(dom = "t"),
-              colnames = c("Symbol", "Weight", "Contribution", "Rank"))
+    keep <- intersect(
+      c("symbol", "weight", "sleeve_return", "arithmetic_contribution", "entry_status", "rank"),
+      names(df)
+    )
+    show <- df[, keep, drop = FALSE]
+    if ("weight" %in% names(show)) show$weight <- scales::percent(show$weight, accuracy = 0.1)
+    if ("sleeve_return" %in% names(show)) show$sleeve_return <- scales::percent(show$sleeve_return, accuracy = 0.01)
+    if ("arithmetic_contribution" %in% names(show)) {
+      show$arithmetic_contribution <- scales::percent(show$arithmetic_contribution, accuracy = 0.01)
+    }
+    datatable(show, rownames = FALSE, options = list(dom = "t", scrollX = TRUE))
   })
 
   # ---- Optimization ----

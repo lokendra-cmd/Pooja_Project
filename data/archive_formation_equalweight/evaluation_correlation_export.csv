@@ -1,0 +1,15 @@
+TECHM,1,-0.01137387806105735,-0.1304075952215303,0.03103183126449458,0.3492301734530516,0.4384560786771687,0.4005696770417715
+KOTAKBANK,-0.01137387806105735,1.0,0.2940199545701665,0.2133531155297562,0.2084697005433062,0.5145161235174303,0.4465741001305391
+ADANIPORTS,-0.1304075952215303,0.2940199545701665,1.0,0.3932817942556273,0.4695844146095196,0.7039727660749593,0.396835416533072
+DRREDDY,0.03103183126449458,0.2133531155297562,0.3932817942556273,1.0,0.1832765509979737,0.5857291019803342,0.3020700100727921
+BHARTIARTL,0.3492301734530516,0.2084697005433062,0.4695844146095196,0.1832765509979737,1.0,0.7465729714869233,0.5165507565527587
+Portfolio,0.4384560786771687,0.5145161235174303,0.7039727660749593,0.5857291019803342,0.7465729714869233,1.0,0.6851797537674161
+Benchmark,0.4005696770417715,0.4465741001305391,0.396835416533072,0.3020700100727921,0.5165507565527587,0.6851797537674161,1.0
+Diversification interpretation,,,,,,,
+Highest stock-stock correlation: ADANIPORTS vs BHARTIARTL = 0.470.,,,,,,,
+Lowest stock-stock correlation: TECHM vs ADANIPORTS = -0.130.,,,,,,,
+Average pairwise stock correlation: 0.200.,,,,,,,
+Portfolio vs Benchmark correlation: 0.685.,,,,,,,
+Diversification appears partially effective if average pairwise correlations are moderate rather than near 1; residual common-market exposure remains visible via portfolio-benchmark correlation.,,,,,,,
+Higher correlations among constituents raise portfolio volatility relative to a low-correlation mix; lower correlations improve risk reduction for an equal-weighted portfolio.,,,,,,,
+This matrix is computed only on 3 Aug–30 Oct 2026 evaluation daily returns; it does not reuse Part B lookback correlations.,,,,,,,

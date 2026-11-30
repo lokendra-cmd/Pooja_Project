@@ -7,16 +7,29 @@ compute_executive_metrics <- function(data, start = NULL, end = NULL) {
     return(list(available = FALSE, reason = "Growth series not available for selected range"))
   }
 
-  # Ensure we start from a known base: rebase if filtered mid-period
-  g0_p <- growth$Portfolio_Growth_Index[1]
-  g0_b <- growth$Benchmark_Growth_Index[1]
-  growth$Port_Growth_Rebased <- growth$Portfolio_Growth_Index / g0_p
-  growth$Bench_Growth_Rebased <- growth$Benchmark_Growth_Index / g0_b
-  growth$Port_Value_Rebased <- cfg$capital * growth$Port_Growth_Rebased
-  growth$Bench_Value_Rebased <- cfg$capital * growth$Bench_Growth_Rebased
+  # Growth export is already scaled to initial capital (index = value / capital).
+  # If the user filters a mid-window, rebase so the first visible day becomes the new start.
+  full_period <- isTRUE(min(growth$Date) == cfg$formation_date) &&
+    isTRUE(max(growth$Date) == cfg$eval_end)
 
-  port_cum <- cumulative_return_from_growth(growth$Port_Growth_Rebased)
-  bench_cum <- cumulative_return_from_growth(growth$Bench_Growth_Rebased)
+  if (full_period) {
+    growth$Port_Growth_Rebased <- growth$Portfolio_Growth_Index
+    growth$Bench_Growth_Rebased <- growth$Benchmark_Growth_Index
+    growth$Port_Value_Rebased <- growth$Portfolio_Value_INR
+    growth$Bench_Value_Rebased <- growth$Benchmark_Value_INR
+    port_cum <- growth$Portfolio_Value_INR[nrow(growth)] / cfg$capital - 1
+    bench_cum <- growth$Benchmark_Value_INR[nrow(growth)] / cfg$capital - 1
+  } else {
+    v0_p <- growth$Portfolio_Value_INR[1]
+    v0_b <- growth$Benchmark_Value_INR[1]
+    growth$Port_Value_Rebased <- cfg$capital * growth$Portfolio_Value_INR / v0_p
+    growth$Bench_Value_Rebased <- cfg$capital * growth$Benchmark_Value_INR / v0_b
+    growth$Port_Growth_Rebased <- growth$Port_Value_Rebased / cfg$capital
+    growth$Bench_Growth_Rebased <- growth$Bench_Value_Rebased / cfg$capital
+    port_cum <- growth$Port_Growth_Rebased[nrow(growth)] - 1
+    bench_cum <- growth$Bench_Growth_Rebased[nrow(growth)] - 1
+  }
+
   active <- port_cum - bench_cum
   ending_value <- growth$Port_Value_Rebased[nrow(growth)]
   ending_bench <- growth$Bench_Value_Rebased[nrow(growth)]

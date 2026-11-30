@@ -1,14 +1,16 @@
 measure,value
-sum_arithmetic_contributions,0.10109123969338928
-portfolio_compounded_return,0.10291828222105992
-compounding_residual,0.0018270425276706442
-benchmark_cumulative_return,-0.06947526741814913
-active_return,0.17239354963920905
-annualized_tracking_error,0.11682827597123756
-ending_portfolio_value_inr,2205836.56444212
-ending_benchmark_value_inr,1861049.4651637017
+methodology,entry_based_sleeves_20pct_cash_until_entry
+sum_arithmetic_contributions,0.07377524951411153
+portfolio_compounded_return,0.07377524951411152
+benchmark_cumulative_return,-0.06947526741814891
+active_return,0.14325051693226043
+annualized_tracking_error,0.0782364169479379
+ending_portfolio_value_inr,2147550.499028223
+ending_benchmark_value_inr,1861049.4651637021
 brinson_fachler_performed,No — benchmark sector weights/returns unavailable
-weighting_convention,Equal 20% with daily rebalancing convention; contribution = w * sum(daily stock returns)
-cash_treatment,No separate cash allocation
-largest_positive_contributor,KOTAKBANK
+weighting_convention,Five 20% sleeves; deploy at Part A entry; no-entry sleeves remain cash earning daily rf
+largest_positive_contributor,TECHM
 lowest_contributor,BHARTIARTL
+adaniports_entry_price_correction,documented ₹1875 above day high ₹1785.9; corrected to close ₹1775
+entered_symbols,"TECHM,ADANIPORTS,KOTAKBANK"
+no_entry_symbols,"DRREDDY,BHARTIARTL"
