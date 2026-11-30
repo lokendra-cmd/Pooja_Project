@@ -1,0 +1,5 @@
+Validation log — Financial Analytics Assignment
+Part B equal-weight ann vol=0.142293, optimized=0.135976
+Part B optimized weights={'TECHM': 0.185126, 'KOTAKBANK': 0.241627, 'ADANIPORTS': 0.050554, 'DRREDDY': 0.214858, 'BHARTIARTL': 0.307836}
+
+Issues: none critical

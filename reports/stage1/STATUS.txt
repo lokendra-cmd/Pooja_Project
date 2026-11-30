@@ -1,0 +1,3 @@
+MISSING: Fundamental scorecard, valuation, margin of safety, and formal selection note.
+Available related inputs: data/stage1 ranking outputs (price-return screen only).
+Do not treat the Aug–Oct return ranking as Stage 1 fundamental value screening.

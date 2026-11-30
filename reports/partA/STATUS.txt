@@ -1,0 +1,3 @@
+MISSING: Technical analysis entry rules, EMA evidence, entry dates/prices, charts.
+Price history available in data/partC/raw and data/partB for a future historical simulation.
+Do not invent signals; compute only from documented rules and available OHLCV.

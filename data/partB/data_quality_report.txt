@@ -1,0 +1,53 @@
+Data Quality Report
+
+API used: TejHQ NSE OHLCV (GET /v1/ohlcv/nse/{symbol})
+Adjusted API: TejHQ NSE adjusted (GET /v1/adjusted/nse/{symbol}) when TEJ_API_KEY is set
+Retrieval note: API retrieved_at_utc=2026-11-30T11:35:42Z; report generated_at_utc=2026-11-30T11:35:55Z
+Date range requested: 2025-08-01 to 2026-07-31
+Date range actually retrieved (aligned panel): 2025-08-01 to 2026-07-31
+Aligned trading days: 246
+Rows with date > 2026-07-31: 0
+
+Observations per stock (non-missing close):
+  - TECHM: 246
+  - KOTAKBANK: 246
+  - ADANIPORTS: 246
+  - DRREDDY: 246
+  - BHARTIARTL: 246
+
+Missing close values after date alignment:
+  - TECHM: 0
+  - KOTAKBANK: 0
+  - ADANIPORTS: 0
+  - DRREDDY: 0
+  - BHARTIARTL: 0
+
+Duplicate symbol-date rows removed:
+  - TECHM: 0
+  - KOTAKBANK: 0
+  - ADANIPORTS: 0
+  - DRREDDY: 0
+  - BHARTIARTL: 0
+
+Price type: unadjusted OHLCV close + adjusted close (adj_close) available
+Missing adjusted-close values after alignment:
+  - TECHM: 0
+  - KOTAKBANK: 0
+  - ADANIPORTS: 0
+  - DRREDDY: 0
+  - BHARTIARTL: 0
+
+Missing-date detail (dates present in panel but missing for a stock):
+  None
+
+Notes:
+  - Missing prices were NOT filled with zero.
+  - Missing prices were NOT forward-filled.
+  - Lookback ends 31 July 2026 (no evaluation-period data included).
+
+API limitations:
+  - Keyless /v1/ohlcv returns unadjusted exchange bhavcopy prices.
+  - /v1/adjusted requires a free TEJ_API_KEY and provides adj_close.
+  - TejHQ docs recommend adj_close for return calculations across corporate actions.
+  - Keyless rate guidance: about 5 requests / 10 seconds per IP; 500 calls/day.
+  - Free key: 1,000 calls/day.

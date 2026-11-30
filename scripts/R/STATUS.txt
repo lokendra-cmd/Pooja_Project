@@ -1,0 +1,2 @@
+COMPLETE: R modules and Shiny investor dashboard built under R/ and app/.
+Run with: source("scripts/run_app.R") or shiny::runApp("app")

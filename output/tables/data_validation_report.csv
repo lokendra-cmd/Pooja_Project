@@ -1,0 +1,13 @@
+severity,message,detail
+OK,Equal weights sum to 100%,NA
+OK,Optimized weights sum to ~100%,NA
+OK,Optimized weights respect 35% cap,NA
+OK,Formation date present in growth series,NA
+OK,Evaluation end date present in growth series,NA
+INFO,Evaluation return rows: 62; Portfolio NAs: 1,NA
+OK,Portfolio returns consistent across Part C growth and Part D eval exports,NA
+OK,Lookback returns end before formation date (no future leakage into hist risk sample),NA
+OK,Stock contributions match contribution summary,NA
+INFO,Stage 1 fundamental scorecard / valuation: Not available,NA
+INFO,Part A technical entry signals: Not available,NA
+INFO,Formal Brinson–Fachler attribution: Not performed (no benchmark sector weights/returns),NA

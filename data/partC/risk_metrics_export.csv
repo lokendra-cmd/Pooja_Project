@@ -1,0 +1,20 @@
+category,metric,portfolio,benchmark,notes
+Category,Metric,Portfolio,Benchmark,Convention / Notes
+Return,Cumulative return,0.1029182822210599,-0.06947526741814913,Ending/Start - 1
+Return,Annualized return,0.4988314483522027,-0.2573051251765596,(1+cum)^(252/61)-1; short-window caution
+Return,Average daily return,0.001657233437596546,-0.001156279558585842,Arithmetic mean of daily simple returns
+Return,Average monthly return,0.03468623630620837,-0.02317018533503534,Mean of compounded monthly returns
+Volatility,Daily standard deviation,0.01010397222150375,0.006906394836806638,Sample std (ddof=1)
+Volatility,Annualized volatility,0.1603955865120225,0.1096356191652653,sigma_daily * sqrt(252)
+Beta,Portfolio beta vs benchmark,1.002409703237269,1,"Cov(Rp,Rb)/Var(Rb) using daily returns"
+Drawdown,Maximum drawdown,-0.02849898198677248,-0.1026265089154103,Min of (value/peak - 1)
+Drawdown,Peak date,2026-08-28,2026-08-03,
+Drawdown,Trough date,2026-08-31,2026-10-08,
+Drawdown,Recovery date,2026-10-13,Not recovered by period end,
+Drawdown,Drawdown duration (days),46,N/A (not recovered),Peak to recovery calendar days
+Drawdown,Current drawdown (period end),0,-0.06947526741814913,
+Downside,Daily downside deviation,0.005914098017984249,0.005452311923576943,Target = risk-free daily return
+Downside,Annualized downside deviation,0.09388339550907794,0.08655276852082078,daily_downside * sqrt(252)
+Sample,Number of return days,61,61,
+Sample,First observation,2026-08-03,2026-08-03,Formation date included in prices/growth
+Sample,Last observation,2026-10-30,2026-10-30,
