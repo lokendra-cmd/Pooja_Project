@@ -104,8 +104,7 @@ ui <- page_navbar(
     "Executive Overview",
     div(
       class = "hero-banner",
-      h2("Equity Portfolio — Investor Overview"),
-      p("Sri Balaji University Pune · Financial Analytics · Stage 2 Parts B–E dashboard")
+      h2("Equity Portfolio — Investor Overview")
     ),
     uiOutput("exec_kpis"),
     layout_columns(
