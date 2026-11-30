@@ -124,9 +124,12 @@ ui <- page_navbar(
   nav_panel(
     "Holdings",
     div(
-      class = "warn-box",
+      class = "section-note",
       strong("Data note: "),
-      "Stage 1 fundamental scores / valuation and Part A technical entry fields are not available in the organized project. Those columns show “Not available” rather than invented values."
+      "Preliminary Stage 1 fundamental scores and Part A technical entries are loaded from the assignment write-up. ",
+      "Valuation attractiveness scores are provisional (placeholder 3). ",
+      "Margin of safety is shown as not available until intrinsic values are calculated. ",
+      "DRREDDY and BHARTIARTL had no qualifying technical entry."
     ),
     layout_columns(
       col_widths = c(8, 4),

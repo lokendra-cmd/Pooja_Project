@@ -1,3 +1,5 @@
-MISSING: Technical analysis entry rules, EMA evidence, entry dates/prices, charts.
-Price history available in data/partC/raw and data/partB for a future historical simulation.
-Do not invent signals; compute only from documented rules and available OHLCV.
+PARTIAL: Technical entry summary captured from assignment write-up.
+Available: data/partA/technical_entries.csv
+Entries taken: TECHM (11 Sep 2026, ₹778), ADANIPORTS (9 Sep 2026, ₹1,875), KOTAKBANK (29 Sep 2026, ₹409.25)
+No qualifying entry: DRREDDY, BHARTIARTL
+Detailed EMA rule evidence / charts may still live in the original Word report.

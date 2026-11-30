@@ -117,9 +117,22 @@ validate_project_data <- function(data) {
     }
   }
 
-  # Known missing sections
-  add("INFO", "Stage 1 fundamental scorecard / valuation: Not available")
-  add("INFO", "Part A technical entry signals: Not available")
+  # Stage 1 / Part A availability
+  if (is.null(data$fundamental_scorecard)) {
+    add("INFO", "Stage 1 fundamental scorecard: Not available")
+  } else {
+    add("OK", "Stage 1 preliminary fundamental scorecard loaded")
+  }
+  if (is.null(data$valuation_framework)) {
+    add("INFO", "Stage 1 valuation framework: Not available")
+  } else {
+    add("OK", "Stage 1 valuation framework loaded (MoS still pending intrinsic-value calculation)")
+  }
+  if (is.null(data$technical_entries)) {
+    add("INFO", "Part A technical entry signals: Not available")
+  } else {
+    add("OK", "Part A technical entry summary loaded")
+  }
   add("INFO", "Formal Brinson–Fachler attribution: Not performed (no benchmark sector weights/returns)")
 
   out <- dplyr::bind_rows(issues)

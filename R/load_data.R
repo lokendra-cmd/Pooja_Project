@@ -153,6 +153,24 @@ load_stage1_ranking <- function(root) {
   safe_read_csv(path)
 }
 
+load_fundamental_scorecard <- function(root) {
+  path <- file.path(root, "data/stage1/fundamental_scorecard.csv")
+  safe_read_csv(path)
+}
+
+load_valuation_framework <- function(root) {
+  path <- file.path(root, "data/stage1/valuation_framework.csv")
+  safe_read_csv(path)
+}
+
+load_technical_entries <- function(root) {
+  path <- file.path(root, "data/partA/technical_entries.csv")
+  df <- safe_read_csv(path)
+  if (is.null(df)) return(NULL)
+  df$entry_date <- suppressWarnings(as.Date(df$entry_date))
+  df
+}
+
 load_all_data <- function(root = NULL) {
   if (is.null(root)) root <- find_project_root()
   root <- normalizePath(root)
@@ -168,6 +186,9 @@ load_all_data <- function(root = NULL) {
   opt_sens <- load_optimization_sensitivity(root)
   contrib <- load_contributions(root)
   stage1 <- load_stage1_ranking(root)
+  scorecard <- load_fundamental_scorecard(root)
+  valuation <- load_valuation_framework(root)
+  technical <- load_technical_entries(root)
 
   list(
     root = root,
@@ -183,6 +204,9 @@ load_all_data <- function(root = NULL) {
     opt_sensitivity = opt_sens,
     contributions = contrib$stocks,
     contribution_summary = contrib$summary,
-    stage1_ranking = stage1
+    stage1_ranking = stage1,
+    fundamental_scorecard = scorecard,
+    valuation_framework = valuation,
+    technical_entries = technical
   )
 }

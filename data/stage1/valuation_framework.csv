@@ -1,0 +1,6 @@
+symbol,primary_valuation_method,secondary_method,base_case_assumptions,margin_of_safety
+TECHM,"P/E based on normalised EPS","EV/EBIT and peer comparison","Margin recovery continues, deal wins convert into revenue, moderate revenue growth","Not available — intrinsic value / market-price MoS not yet calculated"
+KOTAKBANK,"Price-to-book (P/B)","Sustainable ROE-based valuation","Credit growth continues, asset quality remains stable, NIM gradually stabilises","Not available — intrinsic value / market-price MoS not yet calculated"
+ADANIPORTS,"EV/EBITDA","DCF based on infrastructure cash flows","Cargo growth, logistics expansion, EBITDA growth and leverage management","Not available — intrinsic value / market-price MoS not yet calculated"
+DRREDDY,"Normalised P/E","EV/EBITDA and DCF","Normalised profitability, product launches and sustainable margins after exceptional FY26 impacts","Not available — intrinsic value / market-price MoS not yet calculated"
+BHARTIARTL,"EV/EBITDA","DCF using subscriber/ARPU growth and cash flows","ARPU growth, data consumption, margin stability, capex efficiency and declining leverage","Not available — intrinsic value / market-price MoS not yet calculated"

@@ -83,6 +83,10 @@ build_holdings_table <- function(data) {
   w <- data$weights
   if (is.null(w)) return(NULL)
   s1 <- data$stage1_ranking
+  sc <- data$fundamental_scorecard
+  val <- data$valuation_framework
+  te <- data$technical_entries
+
   out <- data.frame(
     symbol = w$symbol,
     company_name = w$company_name,
@@ -99,16 +103,71 @@ build_holdings_table <- function(data) {
     investment_rationale = NA_character_,
     stringsAsFactors = FALSE
   )
-  out$fundamental_score <- "Not available — Stage 1 fundamental scorecard not completed"
-  out$valuation_summary <- "Not available — valuation / margin of safety not completed"
-  out$technical_entry_date <- "Not available — Part A technical timing not completed"
-  out$entry_price <- "Not available"
-  out$technical_entry_signal <- "Not available — Part A technical timing not completed"
-  out$entry_taken <- "Not available"
-  out$investment_rationale <- "Selected as equal-weight NIFTY 50 holding for Stage 2 Parts B–E analysis; fundamental and technical selection notes are not available in the organized data."
+
+  if (!is.null(sc)) {
+    idx <- match(out$symbol, sc$symbol)
+    out$fundamental_score <- ifelse(
+      is.na(idx),
+      "Not available",
+      sprintf(
+        "%.2f / 5 (rank %s) — Growth %s, Profitability %s, Fin. strength %s, Business quality %s, Valuation* %s",
+        sc$preliminary_score[idx],
+        sc$rank[idx],
+        sc$growth[idx],
+        sc$profitability[idx],
+        sc$financial_strength[idx],
+        sc$business_quality[idx],
+        sc$valuation_provisional[idx]
+      )
+    )
+    out$investment_rationale <- ifelse(
+      is.na(idx),
+      "Not available",
+      as.character(sc$fundamental_interpretation[idx])
+    )
+  } else {
+    out$fundamental_score <- "Not available — Stage 1 fundamental scorecard not completed"
+    out$investment_rationale <- "Selected as equal-weight NIFTY 50 holding for Stage 2 Parts B–E analysis."
+  }
+
+  if (!is.null(val)) {
+    idx <- match(out$symbol, val$symbol)
+    out$valuation_summary <- ifelse(
+      is.na(idx),
+      "Not available",
+      sprintf(
+        "Primary: %s | Secondary: %s | MoS: %s",
+        val$primary_valuation_method[idx],
+        val$secondary_method[idx],
+        val$margin_of_safety[idx]
+      )
+    )
+  } else {
+    out$valuation_summary <- "Not available — valuation / margin of safety not completed"
+  }
+
+  if (!is.null(te)) {
+    idx <- match(out$symbol, te$symbol)
+    out$technical_entry_date <- ifelse(
+      is.na(idx) | is.na(te$entry_date[idx]),
+      "—",
+      format(te$entry_date[idx], "%d %b %Y")
+    )
+    out$entry_price <- ifelse(
+      is.na(idx) | is.na(te$entry_price_inr[idx]),
+      "—",
+      paste0("₹", format(te$entry_price_inr[idx], big.mark = ",", trim = TRUE))
+    )
+    out$technical_entry_signal <- ifelse(is.na(idx), "Not available", as.character(te$technical_status[idx]))
+    out$entry_taken <- ifelse(is.na(idx), "Not available", as.character(te$entry_taken[idx]))
+  } else {
+    out$technical_entry_date <- "Not available — Part A technical timing not completed"
+    out$entry_price <- "Not available"
+    out$technical_entry_signal <- "Not available — Part A technical timing not completed"
+    out$entry_taken <- "Not available"
+  }
 
   if (!is.null(s1)) {
-    # Attach price-screen rank if present (not a fundamental score)
     idx <- match(out$symbol, s1$Symbol)
     out$price_screen_rank <- s1$Rank[idx]
     out$eval_period_return_pct <- s1$`Return %`[idx]

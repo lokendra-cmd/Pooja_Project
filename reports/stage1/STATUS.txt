@@ -1,3 +1,4 @@
-MISSING: Fundamental scorecard, valuation, margin of safety, and formal selection note.
-Available related inputs: data/stage1 ranking outputs (price-return screen only).
-Do not treat the Aug–Oct return ranking as Stage 1 fundamental value screening.
+PARTIAL: Preliminary fundamental scorecard and valuation framework captured from assignment write-up.
+Available: data/stage1/fundamental_scorecard.csv, scorecard_weights.csv, valuation_framework.csv
+Still pending: completed historical valuation multiples, intrinsic-value ranges, and margin-of-safety percentages.
+Valuation column in scorecard remains provisional (placeholder score of 3) as disclosed in the source write-up.
